@@ -1,128 +1,342 @@
-# ParkEase — Intelligent Parking Reservation & Management
+🚗 ParkEase – Smart Parking Management System
 
-A runnable MERN-stack starter implementation based on the supplied project description.
+Find. Book. Park. Pay. Simplified.
 
-## Features
-- User registration/login with JWT access tokens and role-based access (`user` / `admin`)
-- Search parking lots by name, address, vehicle category and available slots
-- Manage multiple vehicles
-- Create reservations and generate signed QR booking codes
-- View/cancel bookings (cancellation allowed for five minutes after booking)
-- Extend an active booking (demo payment flow)
-- QR-token check-in/check-out from the admin dashboard
-- Admin parking-lot and slot management
-- Revenue, occupancy, booking trends and popular-location analytics
-- Socket.IO live slot-availability updates
-- Leaflet/OpenStreetMap parking search with filters and sorting
-- Secure Razorpay checkout with backend signature verification
+ParkEase is a smart parking management system designed to make parking easier, faster, and more convenient. It provides users with a digital platform to discover available parking spaces, book parking slots, manage reservations, and make online payments.
 
-> Keep Razorpay and JWT secrets only in server environment variables. Never expose them to the client.
+The system aims to reduce the time spent searching for parking spaces while providing a seamless parking experience through a user-friendly web application.
 
-## Requirements
-- Node.js 18+
-- MongoDB running locally, or a MongoDB Atlas connection string
+---
 
-## 1. Install dependencies
+📌 Table of Contents
 
-Open two VS Code terminals.
+- About the Project
+- Problem Statement
+- Proposed Solution
+- Key Features
+- Technology Stack
+- Project Architecture
+- Project Structure
+- Installation and Setup
+- Application Workflow
+- Payment Integration
+- Documentation
+- Future Enhancements
+- Contributors
+- License
 
-Terminal 1:
-```bash
-cd server
-cp .env.example .env
-npm install
-npm run seed
-npm run dev
-```
+---
 
-Terminal 2:
-```bash
-cd client
-cp .env.example .env
-npm install
-npm run dev
-```
+📖 About the Project
 
-Open http://localhost:5173
+Finding an available parking space in busy areas is often difficult and time-consuming. Traditional parking systems lack real-time information, efficient booking facilities, and convenient payment options.
 
-## Default seeded admin
-- Email: `admin@parkease.com`
-- Password: `Admin@12345`
+ParkEase addresses these challenges by introducing a centralized digital parking platform.
 
-Change the password and JWT secret before using this outside local development.
+Users can explore parking facilities, check availability, select suitable slots, reserve parking spaces, and complete payments through an integrated online payment system.
 
-## Environment
-`server/.env`:
-```env
-PORT=5000
-MONGO_URI=mongodb://127.0.0.1:27017/parkease
-JWT_SECRET=replace_this_with_a_long_random_secret
-CLIENT_URL=http://localhost:5173
-RAZORPAY_KEY_ID=rzp_test_replace_me
-RAZORPAY_KEY_SECRET=replace_me
-QR_SECRET=replace_with_a_long_random_qr_secret
-```
+The application also provides booking management facilities to make parking operations more organized and efficient.
 
-`client/.env`:
-```env
-VITE_API_URL=http://localhost:5000/api
-VITE_SOCKET_URL=http://localhost:5000
-```
+---
 
-## Project structure
-```text
-ParkEase/
-├── server/
+🎯 Problem Statement
+
+Traditional parking systems often involve:
+
+- Difficulty finding available parking spaces.
+- Unnecessary time spent searching for parking.
+- Lack of advance parking reservation facilities.
+- Inefficient booking management.
+- Inconvenient payment procedures.
+
+ParkEase aims to overcome these challenges through a technology-driven parking management solution.
+
+---
+
+💡 Proposed Solution
+
+ParkEase provides an online platform that connects parking space availability, slot reservations, booking management, and digital payments in one place.
+
+The application helps users make informed parking decisions and simplifies the overall parking experience.
+
+---
+
+✨ Key Features
+
+👤 User Management
+
+- User registration and login.
+- Secure authentication.
+- User-friendly dashboard.
+- Profile management.
+
+🅿️ Parking Management
+
+- Browse available parking locations.
+- View parking slot information.
+- Check parking availability.
+- Select preferred parking slots.
+- View parking details.
+
+📅 Booking Management
+
+- Book available parking slots.
+- View booking details.
+- Track booking status.
+- View booking history.
+- Cancel reservations.
+
+💳 Online Payment
+
+- Razorpay payment gateway integration.
+- Secure online payment processing.
+- Payment status verification.
+- Booking confirmation after successful payment.
+
+🛠️ Admin Management
+
+- Administrative access.
+- Manage parking information.
+- Monitor parking bookings.
+- Manage parking availability.
+
+---
+
+🧰 Technology Stack
+
+Category| Technologies
+Frontend| React.js
+Backend| Node.js
+Backend Framework| Express.js
+Database| MongoDB (if configured)
+Programming Language| JavaScript
+API Communication| REST API
+Payment Gateway| Razorpay
+Development Environment| Visual Studio Code
+Version Control| Git
+Repository Hosting| GitHub
+
+---
+
+🏗️ Project Architecture
+
+ParkEase follows a client-server architecture.
+
+1. Frontend Layer
+
+- Displays the user interface.
+- Handles user interactions.
+- Communicates with backend APIs.
+
+2. Backend Layer
+
+- Processes application requests.
+- Handles authentication.
+- Manages bookings and parking operations.
+- Integrates payment functionality.
+
+3. Database Layer
+
+- Stores application information.
+- Maintains user and booking records.
+- Supports parking management.
+
+4. Payment Layer
+
+- Integrates Razorpay.
+- Processes online transactions.
+- Verifies payment results.
+
+---
+
+📂 Project Structure
+
+ParkEase-Project/
+│
+├── frontend/
 │   ├── src/
-│   │   ├── config/db.js
-│   │   ├── middleware/auth.js
-│   │   ├── models/{User,Vehicle,ParkingLot,Booking}.js
-│   │   ├── routes/{auth,vehicles,lots,bookings,admin}.js
-│   │   ├── utils/{asyncHandler,pricing}.js
-│   │   ├── seed.js
-│   │   └── server.js
-│   ├── .env.example
-│   └── package.json
-└── client/
-    ├── src/
-    │   ├── components/{Navbar,ProtectedRoute}.jsx
-    │   ├── context/AuthContext.jsx
-    │   ├── lib/{api,socket}.js
-    │   ├── pages/{Login,Register,Dashboard,Vehicles,Bookings,Admin}.jsx
-    │   ├── App.jsx
-    │   ├── main.jsx
-    │   └── styles.css
-    ├── .env.example
-    ├── index.html
-    └── package.json
-```
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+├── backend/
+│   ├── routes/
+│   ├── controllers/
+│   ├── models/
+│   ├── middleware/
+│   ├── package.json
+│   └── ...
+│
+├── Documentation/
+│   ├── Brainstorming and Idea Prioritization
+│   ├── Code Layout, Readability and Reusability
+│   ├── Coding and Solution
+│   ├── Problem Statement, DFD and User Stories
+│   ├── Empathy Map Canvas
+│   ├── Functional and Non-Functional Features
+│   ├── Problem-Solution Fit
+│   ├── Project Documentation
+│   ├── Project Planning Template
+│   ├── Proposed Solution
+│   ├── Solution Architecture
+│   ├── Solution Requirements
+│   ├── Technology Stack
+│   └── UAT Template
+│
+├── Phase-Wise Templates/
+│   └── Project development phase documents
+│
+├── .gitignore
+└── README.md
 
-## Notes
-- A booking reserves one slot for a selected vehicle category.
-- The demo uses a fixed hourly rate stored on each parking lot.
-- The cancellation window is five minutes from booking creation.
-- The booking QR value is signed with `QR_SECRET`. Admins can scan or paste it in the admin check-in/check-out panel.
-- Razorpay checkout uses a server-created order and backend HMAC signature verification.
+Note: The structure above is illustrative. Actual filenames and folders may differ.
 
-## Deployment
+---
 
-### MongoDB Atlas
-1. Create a cluster and database user.
-2. Allow the backend host network address (or use a restricted allowlist).
-3. Copy the Atlas connection string into `MONGO_URI`.
-4. Run `npm run seed` once for the default admin and initial parking lots.
+⚙️ Installation and Setup
 
-### Backend
-1. Deploy `server/` to a Node.js host.
-2. Set `PORT`, `MONGO_URI`, `JWT_SECRET`, `QR_SECRET`, `CLIENT_URL`, `RAZORPAY_KEY_ID`, and `RAZORPAY_KEY_SECRET`.
-3. Set `CLIENT_URL` to the deployed frontend origin.
-4. Start with `npm start`.
+Follow these steps to run ParkEase locally.
 
-### Frontend
-1. Deploy `client/` to a static host.
-2. Set `VITE_API_URL` to `<backend-origin>/api`.
-3. Set `VITE_SOCKET_URL` to the backend origin.
-4. Build with `npm run build` and publish `dist/`.
+Prerequisites
 
-### Live URL and repository
-After deployment, record the live frontend URL and GitHub repository URL in the project README or release notes. The application does not create those external resources automatically.
+Make sure the following tools are installed:
+
+- Node.js
+- npm
+- Git
+- Visual Studio Code
+
+Step 1: Clone the Repository
+
+git clone YOUR_GITHUB_REPOSITORY_URL
+
+Step 2: Navigate to the Project
+
+cd ParkEase-Project
+
+Step 3: Install Frontend Dependencies
+
+cd frontend
+npm install
+
+Step 4: Start the Frontend
+
+npm run dev
+
+Step 5: Install Backend Dependencies
+
+Open another terminal:
+
+cd backend
+npm install
+
+Step 6: Start the Backend
+
+npm start
+
+Note: Configure the required environment variables and database connection before starting the application. Use the scripts defined in each package.json.
+
+---
+
+🔄 Application Workflow
+
+The general workflow of ParkEase is:
+
+1. User visits the ParkEase website.
+2. User registers or logs into the application.
+3. User explores available parking spaces.
+4. User selects a preferred parking slot.
+5. User confirms the booking details.
+6. User proceeds to online payment.
+7. Razorpay processes the payment.
+8. The system verifies the payment.
+9. Booking confirmation is displayed.
+10. User can view or manage their bookings.
+
+---
+
+💳 Payment Integration
+
+ParkEase uses the Razorpay payment gateway to facilitate online transactions.
+
+The payment integration is intended to provide:
+
+- Convenient digital payments.
+- Secure payment processing.
+- Payment verification.
+- Booking confirmation after successful transactions.
+
+Payment credentials must be configured using environment variables. Never upload secret keys or API credentials to GitHub.
+
+---
+
+📚 Project Documentation
+
+The repository includes project documentation covering the major stages of the development process.
+
+Documentation includes:
+
+- Brainstorming and idea prioritization.
+- Empathy mapping.
+- Problem identification.
+- Problem statement and user stories.
+- Functional and non-functional requirements.
+- Proposed solution.
+- Solution architecture.
+- Technology stack.
+- Project planning.
+- Coding and implementation.
+- Code readability and reusability.
+- User Acceptance Testing (UAT).
+
+These documents explain the planning, design, development, and testing stages of ParkEase.
+
+---
+
+🚀 Future Enhancements
+
+The following improvements can be considered in future versions:
+
+- Real-time parking availability updates.
+- GPS-based parking location tracking.
+- Interactive parking maps.
+- QR-code-based entry and exit.
+- Automated parking slot allocation.
+- Booking reminders and notifications.
+- Mobile application support.
+- Advanced analytics and reports.
+
+---
+
+🎯 Project Objectives
+
+- Simplify the parking reservation process.
+- Reduce the time spent searching for parking.
+- Improve parking space utilization.
+- Provide convenient online booking.
+- Enable digital payment facilities.
+- Improve parking management efficiency.
+
+---
+
+👩‍💻 Contributors
+
+Developed as a project to demonstrate the application of modern web technologies in solving real-world parking management problems.
+
+Project Name: ParkEase
+Project Type: Full-Stack Web Application
+Domain: Smart Parking Management System
+
+---
+
+📄 License
+
+This project is developed for educational and demonstration purposes.
+
+---
+
+⭐ Support
+
+If you find this project interesting, consider giving this repository a ⭐ on GitHub!
+
+ParkEase – Making Parking Easier, One Slot at a Time! 🚗
